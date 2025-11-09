@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Postcard - Mi Experiencia en Programación</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <div class="postcard-container">
+        <div class="postcard" id="postcard">
+            <!-- FRENTE DE LA POSTCARD -->
+            <div class="postcard-front">
+                <div class="image-container">
+                    <img src="assets/images/postcard.jpg"
+                        alt="Coding Experience" class="postcard-image" />
+                    <div class="overlay">
+                        <h1 class="title">MY EXPERIENCE</h1>
+                        <p class="subtitle">Studying Software Development</p>
+                        <p class="year">2025</p>
+                    </div>
+                </div>
+                <div class="click-hint">
+                    <p>Click to rotate →</p>
+                </div>
+            </div>
+
+            <!-- REVERSO DE LA POSTCARD -->
+            <div class="postcard-back">
+                <div class="back-container">
+                    <!-- Sección izquierda: Estampilla y dirección -->
+                    <div class="address-section">
+                        <h2 class="location-title">SOFTWARE DEVELOPMENT</h2>
+
+                        <div class="stamp">
+                            <div class="stamp-inner">
+                                <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 20 20">
+                                    <path
+                                        d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="recipient">
+                            <p class="recipient-name">Mr. More</p>
+                            <p>Calle 36 d sur #26a - 62</p>
+                            <p>ENVIGADO, 055420</p>
+                            <p>Colombia</p>
+                        </div>
+                    </div>
+
+                    <!-- Sección derecha: Mensaje -->
+                    <div class="message-section">
+                        <p class="greeting">Dear More,</p>
+
+                        <div class="message-content">
+                            <p>
+                                <!-- TEXTO DE 180 PALABRAS -->
+                                I'm writting from Las Palmas. I wanna you know how I'm doing in the technique.
+                                The experience from the studying have been magnific. I'm not just learning about programming.
+                                I'm having different experiences with some areas from the life, for example: the English language,
+                                Enterprise, Communications, Draw. These areas are fantastic because you can learn many things to apply in your life.
+                                I enjoy the activities, the challenges to learn new knowlege. I have two new parners Nadir and Carlos,
+                                with them I realize all works and projects. Those people are good, they love learn as me, so we get on very well.
+                                I'm so happy with the technique, the professors are good, except one but no problem.
+                                I wanna do a lot projects after leave here with Nadir and Carlos.
+                                I'm more disciplined, more dedicated, more focused, I'm fine here. The mates from classroom are kind, they are good people too.
+                            </p>
+                            <br>
+
+                            <p>I hope you are excellent and that you are doing amazing.</p>
+                            <br>
+                            
+                            <p>I wish to see you soon.</p>
+                        </div>
+
+                        <p class="signature">
+                            Love,<br />
+                            <span class="signature-name">Villa</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="click-hint-back">
+                    <p>← Click to return</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

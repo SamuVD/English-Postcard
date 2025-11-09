@@ -1,0 +1,366 @@
+/* ============================================
+   POSTCARD STYLES - Villa's Coding Experience
+   ============================================ */
+
+/* Variables de colores */
+:root {
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    --color-red: #DC2626;
+    --color-gray-light: #F3F4F6;
+    --color-gray-medium: #6B7280;
+}
+
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+
+.postcard-container {
+    perspective: 1500px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.postcard {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+    cursor: pointer;
+}
+
+.postcard.flipped {
+    transform: rotateY(180deg);
+}
+
+/* ============================================
+   CARAS DE LA POSTCARD
+   ============================================ */
+
+.postcard-front,
+.postcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   FRENTE DE LA POSTCARD
+   ============================================ */
+
+.postcard-front {
+    background: var(--color-white);
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.postcard-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+    transition: transform 0.3s ease;
+}
+
+.postcard:hover .postcard-image {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, 
+        rgba(0, 0, 0, 0.3) 0%, 
+        rgba(0, 0, 0, 0.6) 100%);
+    color: var(--color-white);
+    text-align: center;
+    padding: 2rem;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    border-bottom: 3px solid var(--color-red);
+    padding-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.year {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--color-red);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    margin-top: 1rem;
+}
+
+.click-hint {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: var(--color-red);
+    color: var(--color-white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    animation: pulse 2s infinite;
+}
+
+/* ============================================
+   REVERSO DE LA POSTCARD
+   ============================================ */
+
+.postcard-back {
+    transform: rotateY(180deg);
+    background: var(--color-white);
+    border: 2px solid var(--color-black);
+}
+
+.back-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    height: 100%;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+/* Sección izquierda - Dirección */
+.address-section {
+    border-right: 2px solid var(--color-black);
+    padding-right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.location-title {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-black);
+    border-bottom: 2px solid var(--color-red);
+    padding-bottom: 0.5rem;
+    text-align: center;
+}
+
+.stamp {
+    width: 100px;
+    height: 100px;
+    border: 3px dashed var(--color-black);
+    background: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem auto;
+    transform: rotate(-5deg);
+    transition: transform 0.3s ease;
+}
+
+.stamp:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.stamp-inner {
+    color: var(--color-red);
+}
+
+.recipient {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-black);
+    font-style: italic;
+}
+
+.recipient-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-style: normal;
+}
+
+/* Sección derecha - Mensaje */
+.message-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-left: 1rem;
+}
+
+.greeting {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--color-black);
+    margin-bottom: 1rem;
+}
+
+.message-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--color-black);
+    text-align: justify;
+}
+
+.message-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message-content::-webkit-scrollbar-track {
+    background: var(--color-gray-light);
+    border-radius: 3px;
+}
+
+.message-content::-webkit-scrollbar-thumb {
+    background: var(--color-red);
+    border-radius: 3px;
+}
+
+.signature {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--color-black);
+    margin-top: 1rem;
+    text-align: right;
+}
+
+.signature-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: normal;
+    color: var(--color-red);
+}
+
+.click-hint-back {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    animation: pulse 2s infinite;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .postcard {
+        height: 500px;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .year {
+        font-size: 1rem;
+    }
+
+    .back-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+
+    .address-section {
+        border-right: none;
+        border-bottom: 2px solid var(--color-black);
+        padding-right: 0;
+        padding-bottom: 1rem;
+    }
+
+    .message-section {
+        padding-left: 0;
+    }
+
+    .message-content {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .postcard {
+        height: 450px;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .back-container {
+        padding: 1rem;
+    }
+
+    .stamp {
+        width: 80px;
+        height: 80px;
+    }
+}
